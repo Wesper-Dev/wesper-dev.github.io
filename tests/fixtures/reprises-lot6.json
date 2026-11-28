@@ -1,15 +1,6 @@
 {
- "_lisezMoi": "Phrases de la FAQ marquées « reprise mot pour mot » dans tmp/refonte-arbre/textes-lot6.md §4.1 et §4.2 (identifiants du brouillon), liées à leur source par le CONTENU, pas par un numéro de ligne. Contrat lot 6a, V6 : chaque texte figure dans site/content/faq.json (langue lang) et dans chacune de ses sources, blancs et apostrophes près ; pointAjoute : la source n'a pas le point final (libellé de tableau devenu phrase, FAITS §7). Les questions QE1, QE2 et les phrases « reformulée » n'y sont pas. Si une phrase reprise change, ce fichier change avec elle, explicitement. Tour Z (25/11/2026, tmp/refonte-arbre/contrat-textes-z.md) : RF1 et RE1 suivent « validé pour la production par le comité de pilotage » (Z1) ; RF3 et RE3 perdent la phrase « Ce POC ne tournait pas en production. » (Z2) ; QF1 (question changée, sans source versionnée : PLAN.md garde l'ancienne), LF3, LE3, LF5 et LE5 (libellés de lien Z3, sans source) sont retirés.",
+ "_lisezMoi": "Phrases de la FAQ marquées « reprise mot pour mot » dans tmp/refonte-arbre/textes-lot6.md §4.1 et §4.2 (identifiants du brouillon), liées à leur source par le CONTENU, pas par un numéro de ligne. Contrat lot 6a, V6 : chaque texte figure dans site/content/faq.json (langue lang) et dans chacune de ses sources, blancs et apostrophes près ; pointAjoute : la source n'a pas le point final (libellé de tableau devenu phrase, FAITS §7). Les questions QE1, QE2 et les phrases « reformulée » n'y sont pas. Si une phrase reprise change, ce fichier change avec elle, explicitement. Tour Z (25/11/2026, tmp/refonte-arbre/contrat-textes-z.md) : RF1 et RE1 suivent « validé pour la production par le comité de pilotage » (Z1) ; RF3 et RE3 perdent la phrase « Ce POC ne tournait pas en production. » (Z2) ; QF1 (question changée, sans source versionnée : PLAN.md garde l'ancienne), LF3, LE3, LF5 et LE5 (libellés de lien Z3, sans source) sont retirés. Publication (29/11/2026) : QF2 retirée, la question ne dit plus « et reproduire son évaluation » tant que la CI de droit-de-retard n'est pas réparée.",
  "reprises": [
-  {
-   "id": "QF2",
-   "lang": "fr",
-   "texte": "Où consulter le code de droit-de-retard et reproduire son évaluation ?",
-   "sources": [
-    "deliverables/refonte-arbre/PLAN.md",
-    "deliverables/refonte-arbre/FAITS.md"
-   ]
-  },
   {
    "id": "RF1",
    "lang": "fr",

@@ -16,7 +16,7 @@
    },
    {
     "id": "droit-de-retard",
-    "question": "Où consulter le code de droit-de-retard et reproduire son évaluation ?",
+    "question": "Où consulter le code de droit-de-retard ?",
     "answer": [
      "Le code est dans [mon dépôt public](https://github.com/Wesper-Dev/droit-de-retard), continuation personnelle d’un projet de hackathon. Le dépôt contient une [documentation d’évaluation](https://github.com/Wesper-Dev/droit-de-retard/blob/main/docs/EVALUATION.md), des commandes de reproduction et des exemples de sortie. Plus de 120 tests hors ligne."
     ],
@@ -82,7 +82,7 @@
    },
    {
     "id": "droit-de-retard",
-    "question": "Where can I see the droit-de-retard code and reproduce its evaluation?",
+    "question": "Where can I see the droit-de-retard code?",
     "answer": [
      "The code is in [my public repository](https://github.com/Wesper-Dev/droit-de-retard), a personal continuation of a hackathon project. The repository includes [evaluation documentation](https://github.com/Wesper-Dev/droit-de-retard/blob/main/docs/EVALUATION.md), reproduction commands and example outputs. More than 120 offline tests."
     ],
