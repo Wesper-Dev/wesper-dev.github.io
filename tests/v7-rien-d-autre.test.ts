@@ -7,6 +7,8 @@
 // - chaque page à plat <route>.html est identique à <route>/index.html (les contrôles qui lisent index.html valent pour
 //   tout l'export) ;
 // - fichiers de l'export : les mêmes, hachages ramenés à *, plus /llms.txt (V5) ; site/public : idem plus llms.txt.
+//   Alias /og.jpg (contrat-og-alias.md, O1–O3 ; décision t152 du 7/12) : exception nommée, og.jpg admis en plus dans
+//   l'export et dans site/public si et seulement s'il est identique à l'octet à og-arbre-en.jpg du même dossier.
 // Les tests existants (696 au départ) restent verts : références mises à jour au plus juste, exceptions nommées
 // (rapport-tests-lot6a.md §5 : E8.1, E1.2, E1.4, E2.1, D2.1, Q2, S, T0).
 import { test } from 'node:test';
@@ -63,7 +65,7 @@ test('V7 (tour X) : chaque page à plat <route>.html de l\'export est identique 
   assert.deepEqual(diffs, []);
 });
 
-test('V7 : fichiers de l\'export = 274537a + llms.txt (+ au plus une image compressée de droit-de-retard, tour Y, Y11) (noms hachés et identifiant de build ramenés à *) ; site/public = 274537a + llms.txt, autres fichiers identiques à l\'octet hors les deux CV publics (tour Z, Z1)', () => {
+test('V7 : fichiers de l\'export = 274537a + llms.txt (+ au plus une image compressée de droit-de-retard, tour Y, Y11) (noms hachés et identifiant de build ramenés à *) ; site/public = 274537a + llms.txt, autres fichiers identiques à l\'octet hors les deux CV publics (tour Z, Z1) ; + og.jpg dans les deux s\'il est identique à l\'octet à og-arbre-en.jpg (alias, O1–O3)', () => {
   assertDistExists();
   const mode = exportModeOf(distDir);
   const ref = readBaseline6().modes[mode];
@@ -71,15 +73,22 @@ test('V7 : fichiers de l\'export = 274537a + llms.txt (+ au plus une image compr
   // Tour Y (contrat-recette-y.md, Y11) : exception nommée, au plus UNE version compressée de l'image du récit
   // droit-de-retard (images/droit-de-retard.webp, .avif ou .jpg), dans l'export comme dans site/public.
   const y11 = (fs: string[]): string[] => fs.filter((f) => /^images\/droit-de-retard\.(?:webp|avif|jpe?g)$/.test(f) && !ref.files.includes(f) && ref.publicFiles[f] === undefined);
-  const want = [...new Set([...ref.files, 'llms.txt', ...y11(filesOf(distDir).map(normFileName)).slice(0, 1)])].sort();
+  // Alias /og.jpg (contrat-og-alias.md, O1–O3) : exception nommée, og.jpg admis s'il est identique à l'octet à
+  // og-arbre-en.jpg du même dossier (la racine / est en anglais) ; un seul octet de différence le refait compter en plus.
+  const ogAlias = (dir: string): string[] => {
+    const alias = join(dir, 'og.jpg'), en = join(dir, 'og-arbre-en.jpg');
+    return !ref.files.includes('og.jpg') && ref.publicFiles['og.jpg'] === undefined && existsSync(alias) && existsSync(en) && readFileSync(alias).equals(readFileSync(en)) ? ['og.jpg'] : [];
+  };
+  const want = [...new Set([...ref.files, 'llms.txt', ...y11(filesOf(distDir).map(normFileName)).slice(0, 1), ...ogAlias(distDir)])].sort();
   const errors = [...got.filter((f) => !want.includes(f)).map((f) => `export : ${f} en plus`), ...want.filter((f) => !got.includes(f)).map((f) => `export : ${f} manquant`)];
   const pub = join(siteDir, 'public');
   const files = filesOf(pub);
   const y11Public = y11(files).slice(0, 1);
+  const ogPublic = ogAlias(pub);
   // Tour Z (contrat-textes-z.md, Z1) : exception nommée, les deux CV publics régénérés (résumé et puce BNP) ; leur texte
   // est figé par fixtures/cv-public-texte-{fr,en}.txt (u2-cv-texte-fige) et leurs octets égaux à deliverables/cv (T2).
   const z1Cv = ['cv/arnaud-durand-cv-platform-fr.pdf', 'cv/arnaud-durand-cv-platform-en.pdf'];
-  for (const f of files) if (f !== 'llms.txt' && !y11Public.includes(f) && !(z1Cv.includes(f) && ref.publicFiles[f] !== undefined) && ref.publicFiles[f] !== sha256(readFileSync(join(pub, f)))) errors.push(`public/${f} : ${ref.publicFiles[f] ? 'modifié' : 'ajouté'}`);
+  for (const f of files) if (f !== 'llms.txt' && !y11Public.includes(f) && !ogPublic.includes(f) && !(z1Cv.includes(f) && ref.publicFiles[f] !== undefined) && ref.publicFiles[f] !== sha256(readFileSync(join(pub, f)))) errors.push(`public/${f} : ${ref.publicFiles[f] ? 'modifié' : 'ajouté'}`);
   for (const f of Object.keys(ref.publicFiles)) if (!files.includes(f)) errors.push(`public/${f} : retiré`);
   if (!files.includes('llms.txt')) errors.push('public/llms.txt : absent (V5)');
   assert.deepEqual(errors, [], `(${mode})`);
