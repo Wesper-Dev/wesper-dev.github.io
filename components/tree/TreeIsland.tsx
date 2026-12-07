@@ -214,6 +214,35 @@ export default function TreeIsland({ locale, ui, children }: { locale: Locale; u
       }
       if (hero.hasAttribute('data-tree-open') && (nowhere || hero.contains(active))) close();
     }, { signal });
+    // Keyboard order of an open experience card (recette R3). The cards follow the whole list in the document, so Tab
+    // from an entry would reach the next entries before its card. With a card open, Tab walks: its entry → the card →
+    // the next entry … the last entry → the first stop after the card, and Shift+Tab the exact reverse. The focus is
+    // never moved on opening, the markup does not change, and with no card open (or opened from the last entry,
+    // where the native order already is entry → card) nothing is intercepted. Option+Tab counts as Tab: it is how
+    // Safari reaches links and buttons by default.
+    const tabbable = (root: Element | Document): HTMLElement[] =>
+      [...root.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]')]
+        .filter((el) => el.tabIndex >= 0 && shown(el));
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+      const active = document.activeElement;
+      const card = deck?.querySelector<HTMLElement>('article[data-card]:not([hidden])');
+      if (!card || !(active instanceof HTMLElement)) return;
+      const entries = [...commands.querySelectorAll<HTMLElement>('[data-experience]')].filter(shown);
+      const from = entries.find((b) => b.getAttribute('aria-pressed') === 'true');
+      const next = from && entries[entries.indexOf(from) + 1];
+      const inCard = tabbable(card);
+      if (!from || !next || !inCard.length) return;
+      const first = inCard[0], last = inCard[inCard.length - 1], lastEntry = entries[entries.length - 1];
+      const page = tabbable(document);
+      const after: HTMLElement | undefined = page[page.indexOf(last) + 1];
+      const target = e.shiftKey
+        ? active === first ? from : active === next ? last : active === after ? lastEntry : undefined
+        : active === from ? first : active === last ? next : active === lastEntry ? after : undefined;
+      if (!target) return;
+      e.preventDefault();
+      target.focus();
+    }, { signal });
 
     const fallbackBox = hero.querySelector<HTMLElement>('[data-tree-fallback]');
     const report = (state: TreeState, reason?: FallbackReason): void => {

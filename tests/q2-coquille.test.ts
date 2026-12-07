@@ -14,6 +14,7 @@ import { join } from 'node:path';
 import { bodyHtml, textLines } from './helpers-2b.ts';
 import { HOME_ROUTES_4, LOT4_PAGES, equivalentRoute, filesUnder, homeDigest, homeOf, langOf, readBaseline4, readRoute, rel, revertNamedExceptionsHtml, woff2Files } from './helpers-4.ts';
 import { assertDistExists, distDir, exportModeOf } from './helpers.ts';
+import { foldRecetteRP } from './helpers-rp.ts';
 import { byTag, cmapCodepoints, docOrder, exportCss, inRanges, parseHtml, parseUnicodeRange } from './helpers-home.ts';
 import type { HNode } from './helpers-home.ts';
 import { withoutFaqSection } from './helpers-6.ts';
@@ -23,7 +24,8 @@ import { withoutFaqSection } from './helpers-6.ts';
 const HOME_CHANGES: readonly string[] = [];
 
 const page = (route: string): string => {
-  const html = readRoute(distDir, route);
+  const raw = readRoute(distDir, route);
+  const html = raw === null ? null : foldRecetteRP(raw);
   if (!html) throw new Error(`${route} : page absente de l'export : contrat lot 4, Q2`);
   return html;
 };

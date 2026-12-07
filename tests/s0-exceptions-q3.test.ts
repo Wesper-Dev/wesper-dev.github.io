@@ -13,10 +13,12 @@ import assert from 'node:assert/strict';
 import { ALL_PAGES, HOME_ROUTES_4, NOT_FOUND, OWN_SHARE_IMAGE, contentDiffs, homeDigest, pageContent, readBaseline4, readNamedExceptions, readRoute, revertNamedExceptionsHtml } from './helpers-4.ts';
 import type { NamedException } from './helpers-4.ts';
 import { assertDistExists, distDir, exportModeOf } from './helpers.ts';
+import { foldRecetteRP } from './helpers-rp.ts';
 import { withoutFaqSection } from './helpers-6.ts';
 
 const page = (route: string): string => {
-  const html = readRoute(distDir, route);
+  const raw = readRoute(distDir, route);
+  const html = raw === null ? null : foldRecetteRP(raw);
   if (!html) throw new Error(`${route} : page absente de l'export (S, exceptions Q3)`);
   return html;
 };

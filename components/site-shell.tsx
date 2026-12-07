@@ -48,7 +48,7 @@ export function SiteHeader({ locale, langHref, isHome = false, current }: { loca
           <div id="site-menu" data-site-panel="" popover="auto">
             {nav.map(([id, href, label]) => <a key={id} data-site-link={id} href={href} aria-current={href === current ? 'page' : current?.startsWith(href) ? 'true' : undefined}>{label}</a>)}
             <a data-site-link="github" href={GITHUB}>GitHub</a>
-            <a data-site-link="lang" href={langHref} hrefLang={other} lang={other} aria-label={fr ? 'Read in English' : 'Lire en français'}>{fr ? 'EN' : 'FR'}</a>
+            <a data-site-link="lang" href={langHref} hrefLang={other} lang={other} aria-label={fr ? 'EN, read in English' : 'FR, lire en français'}>{fr ? 'EN' : 'FR'}</a>
           </div>
         </nav>
       </div>
