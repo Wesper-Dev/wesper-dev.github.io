@@ -15,13 +15,14 @@ Each page exists in English and in French; the English pages are listed first. C
 ## Projects (English)
 
 - [droit-de-retard](https://wesper-dev.github.io/projects/droit-de-retard/): Prepares a draft flight-delay compensation claim from documents, with explicit validation and calculations in Python. More than 120 offline tests.
+- [Pokémon × Gemma](https://wesper-dev.github.io/projects/): A harness where Gemma 4 12B plays Pokémon Emerald: first gym battle won, all 89 recorded decisions made by the model.
 - [Croix-Rouge](https://wesper-dev.github.io/projects/croix-rouge/): A collective first-aid training platform, 1st of 12 teams at IA & Crise, tested with about 50 first-aiders, shown at ChangeNOW and the AI for Good summit (2025).
 - [Diary / Kura](https://wesper-dev.github.io/projects/diary/): Connects browser voice recordings to audio processing, storage and weekly reports. Personal continuation of Kura, a team project developed across two hackathons.
 
 ## Pages (English)
 
 - [Home](https://wesper-dev.github.io/): At BNP Paribas, I built a report-analysis tool with a colleague; it was approved for production by the steering committee, and processing a report went from 3–5 to 1–3 minutes.
-- [Projects](https://wesper-dev.github.io/projects/): A selection of things I’ve built or helped build. Each project includes my role, its current scope and a link to the code.
+- [Projects](https://wesper-dev.github.io/projects/): A selection of things I’ve built or helped build. Each project includes my role, its current scope and, where the code is public, a link to the repository.
 - [Hackathons](https://wesper-dev.github.io/hackathons/): Different teams, different problems. A record of experiments, with what we tried, my contribution and where each project ended up.
 - [Skills](https://wesper-dev.github.io/skills/): The skills from my CV, as text rather than an image, so both people and machines can read them. Each line says where it was actually used.
 
@@ -38,13 +39,14 @@ Each page exists in English and in French; the English pages are listed first. C
 ## Projets (français)
 
 - [droit-de-retard](https://wesper-dev.github.io/fr/projects/droit-de-retard/): Préparer un brouillon de réclamation aérienne à partir de documents, avec des validations et calculs explicites en Python. Plus de 120 tests hors ligne.
+- [Pokémon × Gemma](https://wesper-dev.github.io/fr/projects/): Un harnais où Gemma 4 12B joue à Pokémon Émeraude : combat du 1er badge gagné, 89/89 décisions du modèle.
 - [Croix-Rouge](https://wesper-dev.github.io/fr/projects/croix-rouge/): Plateforme collective de formation aux premiers secours, 1re sur 12 équipes à IA & Crise, testée auprès d’environ 50 secouristes, présentée à ChangeNOW et au sommet AI for Good (2025).
 - [Diary / Kura](https://wesper-dev.github.io/fr/projects/diary/): Relier l’enregistrement vocal dans le navigateur au traitement audio, au stockage et aux rapports hebdomadaires. Continuation personnelle de Kura, projet développé en équipe pendant deux hackathons.
 
 ## Pages (français)
 
 - [Accueil](https://wesper-dev.github.io/fr/): Chez BNP Paribas, j’ai développé en binôme un outil d’analyse de rapports, validé pour la production par le comité de pilotage ; le traitement d’un rapport est passé de 3–5 à 1–3 minutes.
-- [Projets](https://wesper-dev.github.io/fr/projects/): Une sélection de projets que j’ai construits ou auxquels j’ai contribué. Pour chacun : mon rôle, son périmètre actuel et un lien vers le code.
+- [Projets](https://wesper-dev.github.io/fr/projects/): Une sélection de projets que j’ai construits ou auxquels j’ai contribué. Pour chacun : mon rôle, son périmètre actuel et, quand le code est public, un lien vers le dépôt.
 - [Hackathons](https://wesper-dev.github.io/fr/hackathons/): Des équipes et des problèmes différents. Un carnet d’expériences : ce que nous avons tenté, ma contribution et la suite de chaque projet.
 - [Compétences](https://wesper-dev.github.io/fr/skills/): Les compétences de mon CV, en texte plutôt qu’en image, pour qu’une personne comme une machine puisse les lire. Chaque ligne dit où cela a réellement servi.
 

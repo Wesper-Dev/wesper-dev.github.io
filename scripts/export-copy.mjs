@@ -14,7 +14,7 @@ for(const locale of ['fr','en']){
  for(const c of t.communities)lines.push('',c.name+' — '+c.tag,'',c.text);
  lines.push('',t.endTitle,'',t.endText,'','## '+indexes[locale].projects.title,'',indexes[locale].projects.intro);
  // Round W (W2): project name in the page language, as content/project-name.ts.
- for(const p of projects)lines.push('','### '+(p[locale].name??p.name),'',p[locale].summary,'',p[locale].role,'',p[locale].status,'',p.repo);
+ for(const p of projects)lines.push('','### '+(p[locale].name??p.name),'',p[locale].summary,'',p[locale].role,'',p[locale].status,'',p.repo??'');
  lines.push('','## '+indexes[locale].hackathons.title,'',indexes[locale].hackathons.intro);
  for(const e of events)lines.push('','### '+e.name+' · '+e.date,'',e[locale].context,'',e[locale].contribution,'',e[locale].outcome,'',e.project?'/projects/'+e.project+'/':e.link?.url??'');
  for(const id of ['droit-de-retard','diary','croix-rouge'])lines.push('','---','',await readFile(new URL('../content/stories/'+locale+'/'+id+'.md',import.meta.url),'utf8'));

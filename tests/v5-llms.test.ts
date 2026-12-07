@@ -24,6 +24,14 @@ import { ORIGIN, assertDistExists, distDir, makeSandbox, modeFlags, parseReport 
 import { headMeta } from './helpers-2b.ts';
 import { CV_PDFS, FAQ_FILE, FAQ_FIXTURE, HOMES, LLMS_FILE, LLMS_FIXTURE, ROUTES_20, blanks, expectedItems, faitsRuleHits, faqStrings, inlineParts, langOfRoute, llmsItems, parseLlms, presentOnPage, readFaq, same, sentences, utf8Errors } from './helpers-6.ts';
 import type { FaqContent, Lang, LlmsDoc } from './helpers-6.ts';
+import { pokemonLlmsLang } from './helpers-tp.ts';
+
+// Round P (contrat-tour-p.md, P3): named exception. The two Pokémon × Gemma lines (one per language, exact form from
+// helpers-tp.ts, pokemonLlmsLang) cite their language's Projects index a second time, and only they may name Pokémon.
+export function withoutPokemonLines(d: LlmsDoc): LlmsDoc {
+  const seen = new Set<string>();
+  return { ...d, sections: d.sections.map((s) => ({ ...s, items: s.items.filter((i) => { const l = pokemonLlmsLang(i, s.title); if (!l || seen.has(l)) return true; seen.add(l); return false; }) })) };
+}
 
 const LLMS_ABSENT = 'site/public/llms.txt absent (contrat lot 6a, V5)';
 const llmsText = (): string => {
@@ -145,7 +153,7 @@ test('V5, X4 : URL citées = exactement les 20 routes (EN et FR) et les deux PDF
   assertDistExists();
   const d = parseLlms(llmsText());
   const exists = (r: string): boolean => (r.endsWith('.pdf') ? existsSync(join(distDir, r)) : readRoute(distDir, r) !== null);
-  assert.deepEqual(llmsUrlErrors(d, ROUTES_20(), exists), []);
+  assert.deepEqual(llmsUrlErrors(withoutPokemonLines(d), ROUTES_20(), exists), []);
 });
 
 test('V5, X4 : chaque phrase de la description d\'une page est sur cette page (texte visible ou méta-description, blancs et apostrophes près), hors l\'exception nommée droit-de-retard ; chaque phrase du résumé et le titre sont sur un accueil', () => {
@@ -169,8 +177,9 @@ test('X4 : liens externes de « ## Optional » : noms seuls ou libellés de la F
 test('V5 : règles de FAITS sur llms.txt et faq.json (listes noires U2, titres périmés, niveaux, RNCP, master, Alumni, BNP au présent, Kubernetes = contribution, « plus de 120 », « environ 50 », numéros)', () => {
   const errors: string[] = [];
   const t = llmsText();
+  const pokemonLines = new Set(parseLlms(t).sections.flatMap((s) => s.items.filter((i) => pokemonLlmsLang(i, s.title)).map((i) => i.line)));
   t.split('\n').forEach((l, i) => {
-    for (const h of faitsRuleHits(l)) errors.push(`llms.txt ligne ${i + 1} : ${h}`);
+    for (const h of faitsRuleHits(l)) if (!(h === 'Pokémon (hors CV public, P-02)' && pokemonLines.has(i + 1))) errors.push(`llms.txt ligne ${i + 1} : ${h}`);
   });
   if (existsSync(FAQ_FILE)) {
     const c = readFaq();

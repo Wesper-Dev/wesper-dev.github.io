@@ -27,6 +27,25 @@
     }
   },
   {
+    "id": "pokemon-gemma",
+    "name": "Pokémon × Gemma",
+    "year": "2026",
+    "repo": null,
+    "story": null,
+    "fr": {
+      "summary": "Un harnais où Gemma 4 12B joue à Pokémon Émeraude : combat du 1er badge gagné, 89/89 décisions du modèle.",
+      "role": "J’ai retiré les options numérotées qui faisaient choisir la première attaque par défaut : Gemma nomme alors la meilleure attaque dans 9 décisions de combat sur 10.",
+      "status": "Code privé",
+      "tags": []
+    },
+    "en": {
+      "summary": "A harness where Gemma 4 12B plays Pokémon Emerald: first gym battle won, all 89 recorded decisions made by the model.",
+      "role": "I found that Gemma was defaulting to the first numbered attack option. Removing the numbers made it select attacks by name: the best available move in 9 of 10 combat decisions.",
+      "status": "Private code",
+      "tags": []
+    }
+  },
+  {
     "id": "diary",
     "name": "Diary / Kura",
     "year": "2025",

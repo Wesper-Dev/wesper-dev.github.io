@@ -10,10 +10,11 @@ import assert from 'node:assert/strict';
 import { LOT4_PAGES, OWN_SHARE_IMAGE, contentDiffs, pageContent, readBaseline4, readRoute } from './helpers-4.ts';
 import { assertDistExists, distDir, exportModeOf } from './helpers.ts';
 import { foldRecetteRP } from './helpers-rp.ts';
+import { foldTourP } from './helpers-tp.ts';
 
 const page = (route: string): string => {
   const raw = readRoute(distDir, route);
-  const html = raw === null ? null : foldRecetteRP(raw);
+  const html = raw === null ? null : foldRecetteRP(foldTourP(route, raw));
   if (!html) throw new Error(`${route} : page absente de l'export (${distDir}) : contrat lot 4, Q3`);
   return html;
 };
