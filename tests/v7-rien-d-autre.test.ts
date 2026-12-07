@@ -20,6 +20,7 @@ import { assertDistExists, distDir, exportModeOf, siteDir } from './helpers.ts';
 import { foldRecetteYHtml } from './helpers-typo.ts';
 import { HOMES, ROUTES_20, filesOf, normFileName, normalizedDocument6, readBaseline6, sha256, withoutFaqSection } from './helpers-6.ts';
 import { existsSync, readFileSync } from 'node:fs';
+import { foldRecetteRP, rpIconFiles } from './helpers-rp.ts';
 
 const page = (route: string): string => {
   const html = readRoute(distDir, route);
@@ -36,8 +37,8 @@ const page = (route: string): string => {
 // quand elle diffère de celle de a040fb0).
 export const zExceptionsV7 = (): NamedException[] => readNamedExceptions().filter((e) => e.id.startsWith('Z') || e.id.startsWith('W')).map((e) => ({ ...e, ancien: e.ancienV7 ?? e.ancien }));
 export const revertZ = (route: string, html: string, list: NamedException[] = zExceptionsV7()): string => revertNamedExceptionsHtml(route, html.replace(/[\u00a0\u202f]/g, ' '), list);
-const docDigest = (html: string, route = ''): string => sha256(normalizedDocument6(foldRecetteYHtml(revertZ(route, html))));
-const homeDigest6 = (html: string, route = ''): string => sha256(normalizedDocument6(foldRecetteYHtml(withoutFaqSection(revertZ(route, html)))));
+const docDigest = (html: string, route = ''): string => sha256(normalizedDocument6(foldRecetteYHtml(revertZ(route, foldRecetteRP(html)))));
+const homeDigest6 = (html: string, route = ''): string => sha256(normalizedDocument6(foldRecetteYHtml(withoutFaqSection(revertZ(route, foldRecetteRP(html))))));
 
 test('V7 : les 18 pages intérieures et la 404 = 274537a (document normalisé ; seuls le JSON-LD et la charge RSC peuvent changer, tout autre script compte)', () => {
   assertDistExists();
@@ -79,12 +80,12 @@ test('V7 : fichiers de l\'export = 274537a + llms.txt (+ au plus une image compr
     const alias = join(dir, 'og.jpg'), en = join(dir, 'og-arbre-en.jpg');
     return !ref.files.includes('og.jpg') && ref.publicFiles['og.jpg'] === undefined && existsSync(alias) && existsSync(en) && readFileSync(alias).equals(readFileSync(en)) ? ['og.jpg'] : [];
   };
-  const want = [...new Set([...ref.files, 'llms.txt', ...y11(filesOf(distDir).map(normFileName)).slice(0, 1), ...ogAlias(distDir)])].sort();
+  const want = [...new Set([...ref.files, 'llms.txt', ...y11(filesOf(distDir).map(normFileName)).slice(0, 1), ...ogAlias(distDir), ...rpIconFiles(distDir, join(siteDir, 'public'))])].sort();
   const errors = [...got.filter((f) => !want.includes(f)).map((f) => `export : ${f} en plus`), ...want.filter((f) => !got.includes(f)).map((f) => `export : ${f} manquant`)];
   const pub = join(siteDir, 'public');
   const files = filesOf(pub);
   const y11Public = y11(files).slice(0, 1);
-  const ogPublic = ogAlias(pub);
+  const ogPublic = [...ogAlias(pub), ...rpIconFiles(pub, pub)];
   // Tour Z (contrat-textes-z.md, Z1) : exception nommée, les deux CV publics régénérés (résumé et puce BNP) ; leur texte
   // est figé par fixtures/cv-public-texte-{fr,en}.txt (u2-cv-texte-fige) et leurs octets égaux à deliverables/cv (T2).
   const z1Cv = ['cv/arnaud-durand-cv-platform-fr.pdf', 'cv/arnaud-durand-cv-platform-en.pdf'];

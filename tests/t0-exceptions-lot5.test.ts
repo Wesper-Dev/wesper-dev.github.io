@@ -13,6 +13,7 @@ import assert from 'node:assert/strict';
 import { HOME_ROUTES_4, contentDiffs, homeDigest, pageContent, readBaseline4, readNamedExceptions, readRoute, revertNamedExceptionsHtml } from './helpers-4.ts';
 import type { NamedException } from './helpers-4.ts';
 import { assertDistExists, distDir, exportModeOf } from './helpers.ts';
+import { foldRecetteRP } from './helpers-rp.ts';
 import { withoutFaqSection } from './helpers-6.ts';
 
 const REQUIS: Record<string, string[]> = {
@@ -40,7 +41,8 @@ const compact = (t: string): string => t.toLowerCase().replace(/[\s\u200b]+/g, '
 const esc = (t: string): string => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const flexible = (t: string): RegExp => new RegExp(t.trim().split(/\s+/).map(esc).join('(?:\\s|&nbsp;|&#160;)+'), 'g');
 const page = (route: string): string => {
-  const html = readRoute(distDir, route);
+  const raw = readRoute(distDir, route);
+  const html = raw === null ? null : foldRecetteRP(raw);
   if (!html) throw new Error(`${route} : page absente de l'export (${distDir})`);
   return html;
 };

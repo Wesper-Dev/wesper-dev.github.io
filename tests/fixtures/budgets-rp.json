@@ -1,0 +1,11 @@
+{
+ "commit": "8e34d4a",
+ "lisezMoi": "Empreintes des tests de budget et de leurs références au départ du tour RP (R4 : budgets tenus sans les élargir). Lu par tests/rp4-rien-d-autre.test.ts. Ne se met à jour que sur une décision explicite d'élargir un budget.",
+ "sha256": {
+  "tests/q5-q7-budgets.test.ts": "ceee0d195e29d6a9aac7335c5128f0efd80baf275e9054d33192dd05cc761dde",
+  "tests/e14-budgets.test.ts": "ceee3c8cc8c5f7e0e6fbfbb6b65a34fbbb96e62da81727eae45c2f545f169f19",
+  "tests/v6-coherence.test.ts": "eafac229c4390731f70bc061841da2af64a6f406d9144669f5a89c38bb93e733",
+  "tests/fixtures/baseline-a040fb0.json": "27af7d043ba2c9c93f85dc92b15003586001bda534b03f981de1dcfcbbd2d96c",
+  "tests/fixtures/baseline-274537a.json": "f575862d7dc2c645214c984ced57af1041c7252e3b2d9683ecd1fe193bc3f33e"
+ }
+}

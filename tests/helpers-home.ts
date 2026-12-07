@@ -111,8 +111,8 @@ export const E33_HOME_UI: Record<Locale, Record<string, string>> = {
 export const E33_TREE_NAV: Record<Locale, string> = { fr: 'Expériences', en: 'Experiences' };
 // E3.2 : textes existants repris par renvoi.
 export const E32_LANG_LABEL: Record<Locale, { text: string; aria: string }> = {
-  fr: { text: 'EN', aria: 'Read in English' },
-  en: { text: 'FR', aria: 'Lire en français' },
+  fr: { text: 'EN', aria: 'EN, read in English' },
+  en: { text: 'FR', aria: 'FR, lire en français' },
 };
 export const E32_TOP: Record<Locale, string> = { fr: 'En haut ↑', en: 'Back to top ↑' };
 export const E32_READ_STORY: Record<Locale, string> = { fr: 'Lire le récit', en: 'Read the story' };

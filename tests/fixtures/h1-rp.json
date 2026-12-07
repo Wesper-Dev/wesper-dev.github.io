@@ -1,0 +1,111 @@
+{
+ "commit": "8e34d4a",
+ "commande": "node --experimental-strip-types tests/fixtures/figer-h1-rp.ts",
+ "pages": {
+  "/": {
+   "attrs": " data-site-id=\"\"",
+   "inner": "<a data-site-name=\"\" href=\"/\" aria-current=\"page\">Arnaud Durand</a><span data-site-title=\"\">Software Engineer</span>",
+   "text": "Arnaud DurandSoftware Engineer"
+  },
+  "/fr/": {
+   "attrs": " data-site-id=\"\"",
+   "inner": "<a data-site-name=\"\" href=\"/fr/\" aria-current=\"page\">Arnaud Durand</a><span data-site-title=\"\">Ingénieur logiciel</span>",
+   "text": "Arnaud DurandIngénieur logiciel"
+  },
+  "/projects/": {
+   "attrs": "",
+   "inner": "Projects<span>.</span>",
+   "text": "Projects."
+  },
+  "/fr/projects/": {
+   "attrs": "",
+   "inner": "Projets<span>.</span>",
+   "text": "Projets."
+  },
+  "/hackathons/": {
+   "attrs": "",
+   "inner": "Hackathons<span>.</span>",
+   "text": "Hackathons."
+  },
+  "/fr/hackathons/": {
+   "attrs": "",
+   "inner": "Hackathons<span>.</span>",
+   "text": "Hackathons."
+  },
+  "/skills/": {
+   "attrs": "",
+   "inner": "Skills<span>.</span>",
+   "text": "Skills."
+  },
+  "/fr/skills/": {
+   "attrs": "",
+   "inner": "Compétences<span>.</span>",
+   "text": "Compétences."
+  },
+  "/projects/droit-de-retard/": {
+   "attrs": "",
+   "inner": "droit-de-retard: keeping decisions explicit",
+   "text": "droit-de-retard: keeping decisions explicit"
+  },
+  "/fr/projects/droit-de-retard/": {
+   "attrs": "",
+   "inner": "droit-de-retard : garder les décisions explicites",
+   "text": "droit-de-retard : garder les décisions explicites"
+  },
+  "/projects/diary/": {
+   "attrs": "",
+   "inner": "Diary / Kura: following a recording through the system",
+   "text": "Diary / Kura: following a recording through the system"
+  },
+  "/fr/projects/diary/": {
+   "attrs": "",
+   "inner": "Diary / Kura : suivre le chemin d’un enregistrement",
+   "text": "Diary / Kura : suivre le chemin d’un enregistrement"
+  },
+  "/projects/croix-rouge/": {
+   "attrs": "",
+   "inner": "French Red Cross: a training platform for first-aiders",
+   "text": "French Red Cross: a training platform for first-aiders"
+  },
+  "/fr/projects/croix-rouge/": {
+   "attrs": "",
+   "inner": "Croix-Rouge : une plateforme de formation pour les secouristes",
+   "text": "Croix-Rouge : une plateforme de formation pour les secouristes"
+  },
+  "/experiences/bnp-paribas/": {
+   "attrs": "",
+   "inner": "BNP Paribas",
+   "text": "BNP Paribas"
+  },
+  "/fr/experiences/bnp-paribas/": {
+   "attrs": "",
+   "inner": "BNP Paribas",
+   "text": "BNP Paribas"
+  },
+  "/experiences/bpce/": {
+   "attrs": "",
+   "inner": "BPCE",
+   "text": "BPCE"
+  },
+  "/fr/experiences/bpce/": {
+   "attrs": "",
+   "inner": "BPCE",
+   "text": "BPCE"
+  },
+  "/experiences/ecole-42/": {
+   "attrs": "",
+   "inner": "École 42 Paris",
+   "text": "École 42 Paris"
+  },
+  "/fr/experiences/ecole-42/": {
+   "attrs": "",
+   "inner": "École 42 Paris",
+   "text": "École 42 Paris"
+  },
+  "/404.html": {
+   "attrs": "",
+   "inner": "Lost the thread?",
+   "text": "Lost the thread?"
+  }
+ }
+}

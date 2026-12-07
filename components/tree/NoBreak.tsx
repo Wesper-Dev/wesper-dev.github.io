@@ -28,3 +28,12 @@ export default function NoBreak({ text }: { text: string }) {
 export function DateRange({ text }: { text: string }) {
   return <span className="tree-nowrap">{text.replace(/ /g, '\u00a0')}</span>;
 }
+
+// A text with the given hyphenated names kept whole (recette R1, the story <h1>: « droit-de-retard » broke after a
+// hyphen at 390 px): each name found as a whole word sits in a nowrap span. The text itself is unchanged.
+export function KeepNames({ text, names }: { text: string; names: readonly string[] }) {
+  if (!names.length) return <>{text}</>;
+  const esc = names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const parts = text.split(new RegExp(`(?<![\\p{L}\\p{N}-])(${esc.join('|')})(?![\\p{L}\\p{N}-])`, 'u'));
+  return <>{parts.map((p, k) => (k % 2 ? <span key={k} className="tree-nowrap">{p}</span> : p))}</>;
+}
