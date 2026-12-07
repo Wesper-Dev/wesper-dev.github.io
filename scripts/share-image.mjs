@@ -15,6 +15,9 @@
 // Next to this script it also writes og-arbre.json (palette, seed, and for each image its name and the SHA-256 of the
 // JPEG): npm test checks it against DEFAULT_PALETTE, DEFAULT_SEED and the two images of public/, so a palette change
 // without new images fails (audit Fable C6). Kept in scripts/, outside public/, so it never enters the export.
+// It also writes public/og.jpg, a byte-for-byte copy of og-arbre-en.jpg (contract og-alias, O1–O3): the old share
+// address /og.jpg keeps serving for links shared before the redesign. No page cites it (O4); npm test fails when the
+// two files differ, so the alias cannot drift from the English image.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, writeFileSync } from 'node:fs';
@@ -187,6 +190,8 @@ try {
   }
   // Written only once both captures succeeded.
   for (const { img, jpeg } of entries) writeFileSync(join(site, 'public', img.file), jpeg);
+  // Alias of the old share address, same bytes as the English image (root / of the site is in English).
+  writeFileSync(join(site, 'public', 'og.jpg'), entries.find(({ img }) => img.file === 'og-arbre-en.jpg').jpeg);
   const images = entries.map(({ img, jpeg }) => ({ image: img.file, sha256: createHash('sha256').update(jpeg).digest('hex') }));
   writeFileSync(sidecar, JSON.stringify({ palette: DEFAULT_PALETTE, seed: DEFAULT_SEED, images }, null, 1) + '\n');
   console.log(entries.map(({ img, jpeg }) => `${img.file} : ${jpeg.length} bytes`).join(', ') + `, ${sidecar}`);
