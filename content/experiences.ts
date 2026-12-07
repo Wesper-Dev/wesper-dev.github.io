@@ -124,6 +124,7 @@ export const experiences = {
       cardSubtitle: 'Les fondations : C, UNIX, projets système',
       paragraphs: [
         'Un cursus par projets : C/C++, UNIX/POSIX, concurrence. Minishell, un shell en C (pipes, redirections, processus) ; Inception, une infrastructure Docker (NGINX, WordPress, MariaDB).',
+        'Le cursus m’a aussi fait pratiquer Python, JavaScript, les tests unitaires et un peu de Rust.',
       ],
     },
     en: {
@@ -134,6 +135,7 @@ export const experiences = {
       cardSubtitle: 'The foundations: C, UNIX, systems projects',
       paragraphs: [
         'A project-based curriculum: C/C++, UNIX/POSIX, concurrency. Minishell, a shell in C (pipes, redirections, processes); Inception, a Docker infrastructure (NGINX, WordPress, MariaDB).',
+        'The curriculum also had me practise Python, JavaScript, unit testing and a little Rust.',
       ],
     },
   },

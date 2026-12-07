@@ -17,7 +17,7 @@ test('F12 : la copie versionnée est synchronisée avec FAITS.md (§1, §2 et §
   const copy = fixture().faits;
   // Forme minimale, vérifiée dans les deux cas (une copie vide ou tronquée ne doit pas passer pour une référence).
   assert.equal(copy.tree.nodes.length, 11, 'copie : 11 compétences attendues');
-  assert.equal(copy.tree.links.length, 21, 'copie : 21 liens attendus');
+  assert.equal(copy.tree.links.length, 22, 'copie : 22 liens attendus (tour P : 42 → python)');
   assert.equal(copy.tree.experiences.length, 5, 'copie : 5 expériences attendues');
   assert.equal(copy.bnp.paragraphs.fr.length, 5, 'copie : 5 paragraphes BNP attendus');
   assert.deepEqual(e31Candidates().filter((s) => !copy.e31.includes(s) && !copy.e31.includes(straightApos(s))), [], 'copie : chaînes de la table E3.1 non attestées (tour Y : forme courbe ou droite)');

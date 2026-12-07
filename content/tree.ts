@@ -69,13 +69,17 @@ export const SKILLS: readonly SkillNode[] = deepFreeze<readonly SkillNode[]>([
   },
   {
     id: 'tests', layer: 'root', label: { fr: 'Tests automatisés', en: 'Automated tests' }, icon: 'neutral',
-    tip: [{ from: 'droit-de-retard', text: { fr: 'droit-de-retard : plus de 120 tests hors ligne', en: 'droit-de-retard: more than 120 offline tests' } }],
+    tip: [
+      { from: 'droit-de-retard', text: { fr: 'droit-de-retard : plus de 120 tests hors ligne', en: 'droit-de-retard: more than 120 offline tests' } },
+      { from: 'ecole-42', text: { fr: '42 : tests unitaires au cursus', en: '42: unit tests in the curriculum' } },
+    ],
   },
   {
     id: 'python', layer: 'trunk', label: { fr: 'Python', en: 'Python' }, icon: 'python',
     tip: [
       { from: 'bnp-paribas', text: { fr: 'BNP : file Python des appels au LLM', en: 'BNP: Python queue for LLM calls' } },
       { from: 'droit-de-retard', text: { fr: 'droit-de-retard : règles et calculs', en: 'droit-de-retard: rules and calculations' } },
+      { from: 'ecole-42', text: { fr: '42 : Python au cursus', en: '42: Python in the curriculum' } },
     ],
   },
   {
@@ -164,8 +168,9 @@ export const EXPERIENCES: readonly ExperienceNode[] = deepFreeze<readonly Experi
     links: [
       { skill: 'c', condition: 'always' },
       { skill: 'unix', condition: 'always' },
-      { skill: 'docker', condition: 'A-05' },
-      { skill: 'tests', condition: 'unconfirmed' },
+      { skill: 'tests', condition: 'always' },
+      { skill: 'python', condition: 'always' },
+      { skill: 'docker', condition: 'always' },
     ],
   },
   {

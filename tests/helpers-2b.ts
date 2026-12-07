@@ -2,6 +2,7 @@
 // Les attentes de route sont écrites en dur (elles ne se déduisent pas de routes.json, sinon un manifeste inchangé
 // les rendrait vertes à vide). Les textes attendus viennent de FAITS.md §2, §4 et §7, ou de la copie versionnée (F12).
 // Aucune lecture de l'export au chargement du module : une page absente donne une erreur nommée dans chaque test.
+import { TP_42_P2 } from './helpers-tp.ts';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -151,7 +152,8 @@ export function pageRef(s: DetailSpec): PageRef {
     return { name: r.name, required: [r.role[l], r.dates[l], r.cardHook[l], r.cardSubtitle[l], r.sandbox[l], r.trainingTitle[l], r.training[l]] };
   }
   const r = ecole42Reference();
-  return { name: r.name, required: [r.line, r.cardSubtitle[l], r.paragraph[l]] };
+  // Round P (contrat-tour-p.md, P2): second paragraph, contract text (carried by FAITS §4, checked by tp4).
+  return { name: r.name, required: [r.line, r.cardSubtitle[l], r.paragraph[l], TP_42_P2[l]] };
 }
 // Textes publics de la page qui peuvent servir de méta-description (FAITS ne donne pas de description, P2 et P3).
 export function descriptionCandidates(s: DetailSpec): string[] {

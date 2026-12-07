@@ -24,13 +24,15 @@ test('Y4 : aucune apostrophe droite entre deux lettres sur les 21 pages (texte, 
 // Croix-Rouge FR) ; B1 : « avant d’arriver sur main » retiré (/fr/skills/) ; A8 : « the team’s work » (récit
 // droit-de-retard EN).
 const W_APOSTROPHES: Readonly<Record<string, number>> = { '/fr/': -1, '/fr/projects/': -1, '/fr/projects/croix-rouge/': -2, '/fr/skills/': -1, '/projects/droit-de-retard/': 1 };
+// Round P (contrat-tour-p.md): « J’ai » in the Pokémon × Gemma contribution (P3), « m’a » in the second 42 paragraph (P2).
+const P_APOSTROPHES: Readonly<Record<string, number>> = { '/fr/projects/': 1, '/fr/experiences/ecole-42/': 1 };
 
 test('Y4 : chaque page garde le nombre d\'apostrophes entre deux lettres du départ (droites et courbes confondues : aucune supprimée)', () => {
   const dep = readDepartY();
   const errs: string[] = [];
   for (const r of pages21()) {
     const n = pageTextSites(r).reduce((k, t) => k + countRe(t.text, STRAIGHT_RE) + countRe(t.text, CURLY_RE), 0);
-    const want = (dep.apostrophes[r] as number) + (W_APOSTROPHES[r] ?? 0);
+    const want = (dep.apostrophes[r] as number) + (W_APOSTROPHES[r] ?? 0) + (P_APOSTROPHES[r] ?? 0);
     if (n !== want) errs.push(`${r} : ${n} apostrophes entre deux lettres, ${want} attendues (${dep.apostrophes[r]} au départ, écart W ${W_APOSTROPHES[r] ?? 0})`);
   }
   assert.deepEqual(errs, [], errs.join('\n'));

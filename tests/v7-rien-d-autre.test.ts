@@ -21,6 +21,7 @@ import { foldRecetteYHtml } from './helpers-typo.ts';
 import { HOMES, ROUTES_20, filesOf, normFileName, normalizedDocument6, readBaseline6, sha256, withoutFaqSection } from './helpers-6.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import { foldRecetteRP, rpIconFiles } from './helpers-rp.ts';
+import { foldTourP } from './helpers-tp.ts';
 
 const page = (route: string): string => {
   const html = readRoute(distDir, route);
@@ -37,8 +38,8 @@ const page = (route: string): string => {
 // quand elle diffère de celle de a040fb0).
 export const zExceptionsV7 = (): NamedException[] => readNamedExceptions().filter((e) => e.id.startsWith('Z') || e.id.startsWith('W')).map((e) => ({ ...e, ancien: e.ancienV7 ?? e.ancien }));
 export const revertZ = (route: string, html: string, list: NamedException[] = zExceptionsV7()): string => revertNamedExceptionsHtml(route, html.replace(/[\u00a0\u202f]/g, ' '), list);
-const docDigest = (html: string, route = ''): string => sha256(normalizedDocument6(foldRecetteYHtml(revertZ(route, foldRecetteRP(html)))));
-const homeDigest6 = (html: string, route = ''): string => sha256(normalizedDocument6(foldRecetteYHtml(withoutFaqSection(revertZ(route, foldRecetteRP(html))))));
+const docDigest = (html: string, route = ''): string => sha256(normalizedDocument6(foldRecetteYHtml(revertZ(route, foldRecetteRP(foldTourP(route, html))))));
+const homeDigest6 = (html: string, route = ''): string => sha256(normalizedDocument6(foldRecetteYHtml(withoutFaqSection(revertZ(route, foldRecetteRP(foldTourP(route, html)))))));
 
 test('V7 : les 18 pages intérieures et la 404 = 274537a (document normalisé ; seuls le JSON-LD et la charge RSC peuvent changer, tout autre script compte)', () => {
   assertDistExists();

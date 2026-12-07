@@ -14,6 +14,7 @@ import { HOME_ROUTES_4, contentDiffs, homeDigest, pageContent, readBaseline4, re
 import type { NamedException } from './helpers-4.ts';
 import { assertDistExists, distDir, exportModeOf } from './helpers.ts';
 import { foldRecetteRP } from './helpers-rp.ts';
+import { foldTourP } from './helpers-tp.ts';
 import { withoutFaqSection } from './helpers-6.ts';
 
 const REQUIS: Record<string, string[]> = {
@@ -42,7 +43,7 @@ const esc = (t: string): string => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const flexible = (t: string): RegExp => new RegExp(t.trim().split(/\s+/).map(esc).join('(?:\\s|&nbsp;|&#160;)+'), 'g');
 const page = (route: string): string => {
   const raw = readRoute(distDir, route);
-  const html = raw === null ? null : foldRecetteRP(raw);
+  const html = raw === null ? null : foldRecetteRP(foldTourP(route, raw));
   if (!html) throw new Error(`${route} : page absente de l'export (${distDir})`);
   return html;
 };

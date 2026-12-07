@@ -57,6 +57,11 @@
               "from": "droit-de-retard",
               "fr": "droit-de-retard : plus de 120 tests hors ligne",
               "en": "droit-de-retard: more than 120 offline tests"
+            },
+            {
+              "from": "ecole-42",
+              "fr": "42 : tests unitaires au cursus",
+              "en": "42: unit tests in the curriculum"
             }
           ],
           "noAnswerTooltip": null
@@ -80,6 +85,11 @@
               "from": "droit-de-retard",
               "fr": "droit-de-retard : règles et calculs",
               "en": "droit-de-retard: rules and calculations"
+            },
+            {
+              "from": "ecole-42",
+              "fr": "42 : Python au cursus",
+              "en": "42: Python in the curriculum"
             }
           ],
           "noAnswerTooltip": null
@@ -329,13 +339,18 @@
         },
         {
           "exp": "ecole-42",
-          "skill": "docker",
-          "condition": "A-05"
+          "skill": "tests",
+          "condition": "always"
         },
         {
           "exp": "ecole-42",
-          "skill": "tests",
-          "condition": "unconfirmed"
+          "skill": "python",
+          "condition": "always"
+        },
+        {
+          "exp": "ecole-42",
+          "skill": "docker",
+          "condition": "always"
         },
         {
           "exp": "droit-de-retard",

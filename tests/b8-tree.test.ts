@@ -79,10 +79,10 @@ test('B8 état par défaut validé : BPCE allume Docker, la Croix-Rouge allume P
   const { litSkills, experiencesUsing, skillLabel, skillIcon } = await treeMod();
   const want: Record<string, string[]> = {
     'bnp-paribas': ['llm', 'python', 'obs', 'docker', 'front'], bpce: ['agents', 'k8s', 'docker'], 'croix-rouge': ['rag', 'llm'],
-    'ecole-42': ['c', 'unix'], 'droit-de-retard': ['tests', 'python'],
+    'ecole-42': ['c', 'unix', 'tests', 'python', 'docker'], 'droit-de-retard': ['tests', 'python'],
   };
   for (const [e, w] of Object.entries(want)) assert.deepEqual(litSkills(e), w, `${e} par défaut : ${JSON.stringify(litSkills(e))}`);
-  assert.deepEqual(experiencesUsing('docker'), ['bnp-paribas', 'bpce'], `docker par défaut : ${JSON.stringify(experiencesUsing('docker'))}`);
+  assert.deepEqual(experiencesUsing('docker'), ['bnp-paribas', 'bpce', 'ecole-42'], `docker par défaut : ${JSON.stringify(experiencesUsing('docker'))}`);
   assert.deepEqual(experiencesUsing('llm'), ['bnp-paribas', 'croix-rouge'], `llm par défaut : ${JSON.stringify(experiencesUsing('llm'))}`);
   assert.deepEqual(experiencesUsing('front'), ['bnp-paribas'], `front par défaut : ${JSON.stringify(experiencesUsing('front'))}`);
   assert.equal(skillLabel('front', 'fr'), 'React · front');
@@ -98,7 +98,7 @@ test('B8 état par défaut validé : infobulles Docker avec BPCE sans Inception,
     assert.equal(skillTooltip(id, l), expectedTooltip(f, id, l, DEFAULT), `${id}/${l} par défaut`);
   }
   const d = nodeOf(f, 'docker').fragments;
-  assert.equal(skillTooltip('docker', 'fr'), `${d[0].fr} ; ${d[1].fr}`, 'Docker par défaut : BNP puis BPCE');
+  assert.equal(skillTooltip('docker', 'fr'), `${d[0].fr} ; ${d[1].fr} ; ${d[2].fr}`, 'Docker par défaut : BNP, BPCE puis 42 (tour P)');
   const l = nodeOf(f, 'llm').fragments;
   assert.equal(skillTooltip('llm', 'en'), `${l[0].en}; ${l[2].en}`, 'LLM par défaut : BNP puis Croix-Rouge');
 });
@@ -144,7 +144,7 @@ test('B8.1 : 11 compétences dans l\'ordre de FAITS 6.1, couches, 5 expériences
   assert.deepEqual(EXPERIENCES.map((e: Mod) => e.id), f.experiences.map((e) => e.id), `ordre de EXPERIENCES ${JSON.stringify(EXPERIENCES.map((e: Mod) => e.id))}`);
   assert.equal(f.experiences.length, 5);
   const links = EXPERIENCES.flatMap((e: Mod) => e.links.map((l: Mod) => [e.id, l.skill]));
-  assert.equal(links.length, 21, `${links.length} liens`);
+  assert.equal(links.length, 22, `${links.length} liens`);
   assert.deepEqual(links, f.links.map((l) => [l.exp, l.skill]), `liens ${JSON.stringify(links)}`);
 });
 
@@ -158,7 +158,7 @@ test('B8.2 : condition de chaque lien = colonnes « Si oui » / « Sans réponse
     assert.equal(got, l.condition, `${l.exp} → ${l.skill} : ${got}, FAITS ${l.condition}`);
   }
   const count = (c: string): number => f.links.filter((l) => l.condition === c).length;
-  assert.deepEqual([count('always'), count('A-02'), count('A-05'), count('A-06'), count('unconfirmed')], [12, 1, 4, 1, 3], 'répartition des conditions de FAITS 6.2 (B8.2)');
+  assert.deepEqual([count('always'), count('A-02'), count('A-05'), count('A-06'), count('unconfirmed')], [15, 1, 3, 1, 2], 'répartition des conditions de FAITS 6.2 (B8.2)');
 });
 
 test('B8.3 : liens vers des compétences existantes, sans doublon, identifiants uniques', async () => {
@@ -213,11 +213,11 @@ test('B8.5 : litSkills sous NO_ANSWERS et avec toutes les réponses à oui (tabl
   const { litSkills, NO_ANSWERS } = await treeMod();
   const none: Record<string, string[]> = {
     'bnp-paribas': ['llm', 'python', 'obs', 'docker', 'front'], bpce: ['agents', 'k8s'], 'croix-rouge': ['rag'],
-    'ecole-42': ['c', 'unix'], 'droit-de-retard': ['tests', 'python'],
+    'ecole-42': ['c', 'unix', 'tests', 'python', 'docker'], 'droit-de-retard': ['tests', 'python'],
   };
   const yes: Record<string, string[]> = {
     'bnp-paribas': ['llm', 'python', 'obs', 'docker', 'front'], bpce: ['agents', 'k8s', 'docker'], 'croix-rouge': ['rag', 'front', 'llm'],
-    'ecole-42': ['c', 'unix', 'docker'], 'droit-de-retard': ['tests', 'python', 'llm', 'front'],
+    'ecole-42': ['c', 'unix', 'tests', 'python', 'docker'], 'droit-de-retard': ['tests', 'python', 'llm', 'front'],
   };
   for (const e of Object.keys(none)) {
     assert.deepEqual(litSkills(e, NO_ANSWERS), none[e], `${e} sous NO_ANSWERS : ${JSON.stringify(litSkills(e, NO_ANSWERS))}`);
@@ -235,7 +235,7 @@ test('B8.6 : un fragment par lien confirmé (18), textes intégraux et ordre de 
     assert.deepEqual(tips, nodeOf(f, s.id).fragments, `${s.id} : fragments ${JSON.stringify(tips)}`);
     total += tips.length;
   }
-  assert.equal(total, 18, `${total} fragments, attendu 18`);
+  assert.equal(total, 20, `${total} fragments, attendu 20`);
   for (const l of f.links) {
     const n = SKILLS.find((x: Mod) => x.id === l.skill).tip.filter((x: Mod) => x.from === l.exp).length;
     assert.equal(n, l.condition === 'unconfirmed' ? 0 : 1, `${l.exp} → ${l.skill} (${l.condition}) : ${n} fragment(s)`);
@@ -247,9 +247,9 @@ test('B8.7 : exemples exacts d\'infobulles (python, docker, front) lus dans FAIT
   const f = await faits();
   const { skillTooltip, NO_ANSWERS } = await treeMod();
   const py = nodeOf(f, 'python').fragments;
-  assert.equal(skillTooltip('python', 'fr', NO_ANSWERS), `${py[0].fr} ; ${py[1].fr}`);
-  assert.equal(skillTooltip('python', 'en', NO_ANSWERS), `${py[0].en}; ${py[1].en}`);
-  assert.equal(skillTooltip('docker', 'fr', NO_ANSWERS), nodeOf(f, 'docker').fragments[0].fr, 'docker sous NO_ANSWERS : seul le fragment BNP');
+  assert.equal(skillTooltip('python', 'fr', NO_ANSWERS), `${py[0].fr} ; ${py[1].fr} ; ${py[2].fr}`);
+  assert.equal(skillTooltip('python', 'en', NO_ANSWERS), `${py[0].en}; ${py[1].en}; ${py[2].en}`);
+  assert.equal(skillTooltip('docker', 'fr', NO_ANSWERS), `${nodeOf(f, 'docker').fragments[0].fr} ; ${nodeOf(f, 'docker').fragments[2].fr}`, 'docker sous NO_ANSWERS : BNP puis 42 (tour P)');
   const fr = nodeOf(f, 'front');
   assert.equal(skillTooltip('front', 'fr', ALL), fr.fragments.map((x) => x.fr).join(' ; '), 'front, A-05 = oui (FR)');
   assert.equal(skillTooltip('front', 'en', ALL), fr.fragments.map((x) => x.en).join('; '), 'front, A-05 = oui (EN)');
@@ -266,7 +266,7 @@ test('B8 infobulles : fragments allumés joints par « ; » (FR) et « ; » (EN)
     assert.equal(skillTooltip(n.id, l, a), expectedTooltip(f, n.id, l, a), `${n.id}/${l} sous ${JSON.stringify(a)}`);
   }
   const dk = nodeOf(f, 'docker').fragments;
-  assert.equal(skillTooltip('docker', 'fr', only('A-02')), `${dk[0].fr} ; ${dk[1].fr}`);
+  assert.equal(skillTooltip('docker', 'fr', only('A-02')), `${dk[0].fr} ; ${dk[1].fr} ; ${dk[2].fr}`);
   assert.equal(skillTooltip('docker', 'en', only('A-05')), `${dk[0].en}; ${dk[2].en}`);
   const llm = nodeOf(f, 'llm').fragments.map((x) => x.from);
   assert.deepEqual(llm, ['bnp-paribas', 'droit-de-retard', 'croix-rouge'], 'llm : BNP puis droit-de-retard puis Croix-Rouge');
