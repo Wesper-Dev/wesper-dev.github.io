@@ -16,7 +16,7 @@ import { pageFile, readRoute } from './helpers-4.ts';
 import type { Lang } from './helpers-4.ts';
 import { childEnv, cleanupTempDirs, distDir, makeSandbox, siteDir, assertDistExists } from './helpers.ts';
 import { normalizedDocument6, sha256 } from './helpers-6.ts';
-import { faitsText, parseFaits } from './helpers-tree.ts';
+import { faitsAvailable, faitsText, parseFaits } from './helpers-tree.ts';
 import {
   LANGS_TP, TP_42_LIT, TP_42_P2, TP_42_ROUTE, TP_FRAGMENTS, TP_INTRO, TP_POKEMON, TP_PROJECTS_ROUTE, TP_ROUTES, applyTourP, foldTourP, n,
 } from './helpers-tp.ts';
@@ -26,12 +26,14 @@ after(() => cleanupTempDirs());
 const squash = (s: string): string => n(s.replace(/\*\*|`/g, ''));
 
 test('P4 : FAITS.md 6.2 : École 42 → c, unix, tests, python, docker, tous « allumé » sans condition, dans l\'ordre des nœuds ; aucun lien 42 → k8s, obs, llm, rag, agents, front', () => {
+  if (!faitsAvailable()) return; // published repository: site/ only, FAITS.md is not shipped (same convention as B8 and F12)
   const f = parseFaits(faitsText());
   const got = f.links.filter((l) => l.exp === 'ecole-42').map((l) => `${l.skill}:${l.condition}`);
   assert.deepEqual(got, TP_42_LIT.map((s) => `${s}:always`), `FAITS 6.2, lignes 42 → … : ${JSON.stringify(got)}`);
 });
 
 test('P4 : FAITS.md 6.1 : fragments 42 de tests, python et docker = textes du contrat, en dernier dans leur cellule (FR et EN)', () => {
+  if (!faitsAvailable()) return; // published repository: site/ only, FAITS.md is not shipped (same convention as B8 and F12)
   const f = parseFaits(faitsText());
   const errors: string[] = [];
   for (const [id, frag] of Object.entries(TP_FRAGMENTS)) {
@@ -43,6 +45,7 @@ test('P4 : FAITS.md 6.1 : fragments 42 de tests, python et docker = textes du co
 });
 
 test('P4 : FAITS.md porte le second paragraphe 42 (§4), les textes Pokémon × Gemma et l\'introduction de la page Projets, mot pour mot, avec leur source', () => {
+  if (!faitsAvailable()) return; // published repository: site/ only, FAITS.md is not shipped (same convention as B8 and F12)
   const raw = faitsText();
   const all = squash(raw);
   const s4 = squash(raw.slice(raw.indexOf('## 4. École 42'), raw.indexOf('\n## 5. ')));
@@ -59,6 +62,7 @@ test('P4 : FAITS.md porte le second paragraphe 42 (§4), les textes Pokémon × 
 });
 
 test('P4 (garde-fou) : FAITS.md garde ses interdits 42 (titre, niveau, RNCP, Alumni) et ne publie ni Kubernetes ni cloud pour 42', () => {
+  if (!faitsAvailable()) return; // published repository: site/ only, FAITS.md is not shipped (same convention as B8 and F12)
   const raw = faitsText();
   const s4 = raw.slice(raw.indexOf('## 4. École 42'), raw.indexOf('\n## 5. '));
   assert.match(s4, /Interdits sur le site \| titre, niveau, « RNCP », « Alumni », « Master »/, 'FAITS §4 : ligne des interdits changée');
