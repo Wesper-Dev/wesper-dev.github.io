@@ -124,7 +124,7 @@ Pour un nouveau récit, créer les deux Markdown, les importer dans `lib/stories
 
 La capture Droit de Retard provient du dépôt public, chemin `docs/images/interface.png`, relevée le 12 septembre 2026. Légende, crédit et accès à l’original sont affichés. Ses dimensions réelles sont fixées ; les images du récit sont chargées à la demande. Pas de photographie tierce ni capture inventée. La carte de partage typographique n’est chargée que par les lecteurs de métadonnées, pas dans les pages.
 
-`PORTFOLIO_AUDIT=1 npm run build` écrit l’inventaire des modules client dans `work/client-modules.json`, jamais dans l’export. Les dépendances et le lockfile sont conservés ; React 19.2.8 corrige l’avis Server Functions identifié. Réexaminer l’audit npm avant toute évolution vers un serveur ou traitement d’entrées arbitraires.
+`PORTFOLIO_AUDIT=1 npm run build` écrit l’inventaire des modules client dans `work/client-modules.json`, jamais dans l’export. Les dépendances et le lockfile sont conservés ; React 19.2.9 corrige l’avis Server Components (exécution de code à distance). Au 7 décembre 2026, `npm audit` signale encore 14 avis. Ils visent le serveur de développement, les outils locaux ou du code que l’export n’embarque pas : vite, vinext (`@vercel/og`, `satori`, `image-size`), la chaîne Cloudflare (`wrangler`, `miniflare`…) et `oxfmt`. Leurs correctifs demandent une montée majeure ou changent l’export figé par les tests. Réexaminer l’audit npm avant toute évolution vers un serveur ou traitement d’entrées arbitraires.
 
 Le contrôle accepte `--private-patterns /chemin/vers/liste.json` pour ajouter une liste privée de motifs interdits. Cette liste reste hors des sources publiques.
 
